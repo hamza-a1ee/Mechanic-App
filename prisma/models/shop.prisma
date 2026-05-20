@@ -1,0 +1,24 @@
+model Shop {
+    id                   String   @id @default(uuid())
+    shop_name            String
+    about_shop           String
+    years_in_business    Int
+    tax                  Int
+    primary_photo        String
+    secondary_photos     String[]
+    available_hour_start String
+    available_hour_end   String
+    available_days       String[]
+
+    // =====================Business  Info========================
+    business_license_phot  String
+    drivers_license_photo  String
+    driver_expiration_date String
+    driver_is_applicable   Boolean
+
+    // ====================Relations========================
+    shopOwner ShopOwner?
+
+    addressId String?      @unique
+    address   AddressInfo? @relation(fields: [addressId], references: [id])
+}

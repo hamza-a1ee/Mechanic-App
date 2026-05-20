@@ -1,0 +1,9 @@
+model ShopOwner {
+    id     String @id @default(uuid())
+    //  ====================Relations========================
+    userId String @unique
+    user   User?  @relation(fields: [userId], references: [id])
+
+    shopId String? @unique
+    shop   Shop?   @relation(fields: [shopId], references: [id])
+}

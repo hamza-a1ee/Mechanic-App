@@ -1,12 +1,16 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Controller, Get, Req, UseGuards } from '@nestjs/common';
+import { IJwtPayload } from '@src/modules/core/jwt/utils/jwt.interface';
+import { Request } from 'express';
+import { JwtAuthGuard } from '../guards/jwt.guard';
 import { UsersService } from './users.service';
-import { CreateUserDto } from './dtos/user.dto';
 
 @Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
-  @Post()
-  createUser(@Body() payload: CreateUserDto) {
-    this.usersService.createUser(payload);
+
+  @Get('me')
+  @UseGuards(JwtAuthGuard)
+  async getMe(@Req() req: Request & { user: IJwtPayload }) {
+    return this.usersService.getById(req.user.id);
   }
 }

@@ -51,7 +51,11 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  Todo: 'Todo',
+  AddressInfo: 'AddressInfo',
+  Customer: 'Customer',
+  Role: 'Role',
+  Shop: 'Shop',
+  ShopOwner: 'ShopOwner',
   User: 'User'
 } as const
 
@@ -71,21 +75,74 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
-export const TodoScalarFieldEnum = {
+export const AddressInfoScalarFieldEnum = {
   id: 'id',
-  title: 'title',
-  completed: 'completed',
-  userId: 'userId'
+  street: 'street',
+  city: 'city',
+  state: 'state',
+  zip_code: 'zip_code',
+  province: 'province',
+  address: 'address'
 } as const
 
-export type TodoScalarFieldEnum = (typeof TodoScalarFieldEnum)[keyof typeof TodoScalarFieldEnum]
+export type AddressInfoScalarFieldEnum = (typeof AddressInfoScalarFieldEnum)[keyof typeof AddressInfoScalarFieldEnum]
+
+
+export const CustomerScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  addressId: 'addressId'
+} as const
+
+export type CustomerScalarFieldEnum = (typeof CustomerScalarFieldEnum)[keyof typeof CustomerScalarFieldEnum]
+
+
+export const RoleScalarFieldEnum = {
+  id: 'id',
+  name: 'name'
+} as const
+
+export type RoleScalarFieldEnum = (typeof RoleScalarFieldEnum)[keyof typeof RoleScalarFieldEnum]
+
+
+export const ShopScalarFieldEnum = {
+  id: 'id',
+  shop_name: 'shop_name',
+  about_shop: 'about_shop',
+  years_in_business: 'years_in_business',
+  tax: 'tax',
+  primary_photo: 'primary_photo',
+  secondary_photos: 'secondary_photos',
+  available_hour_start: 'available_hour_start',
+  available_hour_end: 'available_hour_end',
+  available_days: 'available_days',
+  business_license_phot: 'business_license_phot',
+  drivers_license_photo: 'drivers_license_photo',
+  driver_expiration_date: 'driver_expiration_date',
+  driver_is_applicable: 'driver_is_applicable',
+  addressId: 'addressId'
+} as const
+
+export type ShopScalarFieldEnum = (typeof ShopScalarFieldEnum)[keyof typeof ShopScalarFieldEnum]
+
+
+export const ShopOwnerScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  shopId: 'shopId'
+} as const
+
+export type ShopOwnerScalarFieldEnum = (typeof ShopOwnerScalarFieldEnum)[keyof typeof ShopOwnerScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {
   id: 'id',
   email: 'email',
   password: 'password',
-  name: 'name'
+  first_name: 'first_name',
+  last_name: 'last_name',
+  profile_picture: 'profile_picture',
+  roleId: 'roleId'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]

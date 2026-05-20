@@ -1,0 +1,13 @@
+model AddressInfo {
+    id       String @id @default(uuid())
+    street   String
+    city     String
+    state    String
+    zip_code String
+    province String
+    address  String
+
+    // ====================Relations========================
+    customer Customer?
+    shop     Shop?
+}

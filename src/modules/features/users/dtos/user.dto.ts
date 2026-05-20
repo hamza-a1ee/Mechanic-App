@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsString } from 'class-validator';
+import { IsNotEmpty, IsString, IsUUID } from 'class-validator';
 export class CreateUserDto {
   @IsString()
   @IsNotEmpty()
@@ -6,7 +6,20 @@ export class CreateUserDto {
   @IsString()
   @IsNotEmpty()
   password: string;
+  @IsString()
+  first_name: string;
 
   @IsString()
-  name?: string;
+  last_name: string;
+}
+
+export class UpdateUserDto extends CreateUserDto {
+  @IsString()
+  @IsNotEmpty()
+  id: string;
+}
+
+export class GetUserByIdDto {
+  @IsUUID()
+  id: string;
 }

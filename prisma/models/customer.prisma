@@ -1,0 +1,10 @@
+model Customer {
+    id String @id @default(uuid())
+
+    // ====================Relations========================
+    userId String @unique
+    user   User?  @relation(fields: [userId], references: [id])
+
+    addressId String?      @unique
+    address   AddressInfo? @relation(fields: [addressId], references: [id])
+}
